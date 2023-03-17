@@ -14,4 +14,9 @@ JSON-muotoon muuttaminen on perusteltua silloin, kun tiedot halutaan tallentaa t
 |--|--|
 `open(tiedosto, mode)` | Avaa niemtyn tiedoston haluttuun tilaan (mode)
 `file.close()` | Sulkee tiedoston file
-`'r'` | Lukukoodi: tiedostoa voi vain lukea, mutta ei muokata
+`'r'` | Lukutila (read): tiedostoa voi vain lukea, mutta ei muokata
+`'w'` | Kirjoitustila (write): tiedosto ylikirjoitetaan, vanhat tiedot häviävät
+`'a'` | Lisäystila (append): tallennus tapahtuu teidoston loppuun, vanhat teidot säilyvät
+`'x'` | Luontitila: luo uuden tiedoston, antaa virheen, jos ennestään olemassa
+
+Edellisiin moodeihin voidaan vielä yhdistää `t`-tekstimuoto tai `b`-binäärimuoto. Tekstimuoto on oletus.
