@@ -47,3 +47,22 @@ with open('kuntoilijat.json', 'r') as file_to_use:
     data = json.load(file_to_use)
     print(data)
 ```
+
+Seuraavassa esimerkissä on käytetty `with`-rakennetta, joka huolehtii automaattisesti tiedoston sulkemisesta ja muistin siistimisestä kirjoitusoperaation jälkeen:
+
+```python
+with open('kuntoilijat.json', 'a') as file_to_use:
+    json.dump(jumppari_2, file_to_use)
+```
+
+## Useamman sanakirjan tallentaminen JSON-tiedostoksi
+
+```python
+jumppari_lista = []
+
+jumppari = {'nimi': 'Erkki', 'Pituus': 171, 'Paino': 75.5}
+jumppari_2 = {'nimi': 'Essi', 'Pituus': 165, 'Paino': 61.2}
+jumppari_lista.append(jumppari)
+jumppari_lista.append(jumppari_2)
+print(jumppari_lista)
+```
