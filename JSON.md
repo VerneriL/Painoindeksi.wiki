@@ -20,3 +20,30 @@ JSON-muotoon muuttaminen on perusteltua silloin, kun tiedot halutaan tallentaa t
 `'x'` | Luontitila: luo uuden tiedoston, antaa virheen, jos ennestään olemassa
 
 Edellisiin moodeihin voidaan vielä yhdistää `t`-tekstimuoto tai `b`-binäärimuoto. Tekstimuoto on oletus.
+
+## Uuden tiedoston luominen
+Perinteisestä tapaa noudattaen uusi tiedosto voidaan luoda seuraavasti:
+
+```python
+file_to_use = open('kuntoilijat.json', 'x')
+file_to_use.close()
+```
+
+## Sanakirjan tallennus JSON-tiedostoksi
+Perinteisellä tavalla toteutettu tallennus näyttää seuraavalta:
+
+```python
+file_to_use = open('kuntoilijat.json', 'w')
+json.dump(jumppari, file_to_use)
+file_to_use.close()
+```
+
+## JSON-tiedoston lukeminen takaisin sanakirjaksi
+
+Perinteisellä tavalla toteutettuna lukuoperaatio on seuraava:
+
+```python
+with open('kuntoilijat.json', 'r') as file_to_use:
+    data = json.load(file_to_use)
+    print(data)
+```
