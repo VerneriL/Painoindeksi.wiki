@@ -56,6 +56,7 @@ with open('kuntoilijat.json', 'a') as file_to_use:
 ```
 
 ## Useamman sanakirjan tallentaminen JSON-tiedostoksi
+Sanakirjoista voi muodostaa listan. Listaa puolestaan voi käyttää pinona, josta saadaan ensimmäisenä sinne viimeeksi lisätty sanakirja. Luodaan rakenne esim. seuraavasti:
 
 ```python
 jumppari_lista = []
@@ -65,4 +66,12 @@ jumppari_2 = {'nimi': 'Essi', 'Pituus': 165, 'Paino': 61.2}
 jumppari_lista.append(jumppari)
 jumppari_lista.append(jumppari_2)
 print(jumppari_lista)
+
+with open('kuntoilijat.json', 'w') as file_to_use:
+    json.dump(jumppari_lista, file_to_use, indent=4)
+
+with open('kuntoilijat.json', 'r') as file_to_use:
+    read_data = json.load(file_to_use)
+    last_data = read_data.pop()
+    print(last_data)
 ```
